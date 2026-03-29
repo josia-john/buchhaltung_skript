@@ -1,0 +1,1 @@
+nix-shell --run "python main.py data/statement.csv data/receipts.pdf data/output.csv"

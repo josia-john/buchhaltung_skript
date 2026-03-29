@@ -128,6 +128,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Merge bank statement CSV with receipt PDF data."
     )
+    parser.add_argument("-p", "--prompt", type=str, default="prompt.txt", help="Path to apikey file (default: %(default)s)")
+    parser.add_argument("-a", "--apikey", type=str, default="apikey", help="Path to prompt file (default: %(default)s)")
     parser.add_argument("bankstatement_csv", help="Path to the bank statement CSV file")
     parser.add_argument("receipts_pdf", help="Path to the receipts PDF file")
     parser.add_argument("output_csv", help="Path to the output CSV file")
