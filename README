@@ -1,0 +1,32 @@
+# Bookkeeping Script
+
+It is optimized for ZKB-banking statements. Gives receipts to gemini to extract: date, category, description.
+
+Add your apikey in a `apikey` file. Add a prompt for gemini in `prompt.txt`.
+
+Tips for writing a prompt:
+- Say that you need the fields: Date (format YYYY-MM-DD), Total (omit the currency), Category, Description
+- Say what your categories are.
+
+Workflow:
+- Download the banking statement from ZKB (with details).
+- Scan all receipts into a pdf (with OCR).
+- Run python `main.py <bankstatement> <receipts> <output>`
+- Check output file and fix all missing categories & descriptions.
+- Import output file into GnuCash.
+
+```
+usage: main.py [-h] [-p PROMPT] [-a APIKEY] bankstatement_csv receipts_pdf output_csv
+
+Merge bank statement CSV with receipt PDF data.
+
+positional arguments:
+  bankstatement_csv    Path to the bank statement CSV file
+  receipts_pdf         Path to the receipts PDF file
+  output_csv           Path to the output CSV file
+
+options:
+  -h, --help           show this help message and exit
+  -p, --prompt PROMPT  Path to apikey file (default: prompt.txt)
+  -a, --apikey APIKEY  Path to prompt file (default: apikey)
+```
